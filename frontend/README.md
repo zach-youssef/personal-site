@@ -18,7 +18,7 @@ The themes in `src/theme` compile Bootstrap 5.3's Sass, and the components use r
 
 The type check targets ES2022 with `"bundler"` resolution (`tsconfig.json`); Vite and Vitest compile with Oxc (Vite 8) and don't type-check.
 
-- **`vite-tsconfig-paths` applies `tsconfig.json`'s `paths` to Vite's and Vitest's resolution too**, not just the type check. A `paths` entry that points a package at a `.d.ts` (to find types the package doesn't expose) makes the runtime import load that `.d.ts`: give the types with an ambient `declare module '<package>'` in a `.d.ts` under `src/` instead.
+- **`resolve.tsconfigPaths` in `vite.config.ts` applies `tsconfig.json`'s `paths` to Vite's and Vitest's resolution too**, not just the type check. A `paths` entry that points a package at a `.d.ts` (to find types the package doesn't expose) makes the runtime import load that `.d.ts`: give the types with an ambient `declare module '<package>'` in a `.d.ts` under `src/` instead.
 - **Class fields have define semantics** (`useDefineForClassFields` is on for ES2022). A subclass that redeclares a base class's field without initialising it resets that field to `undefined` after `super()`; declare it with `declare` or don't redeclare it (the WebGL scene graph nodes and `CanonicalMesh` initialise only their own fields).
 
 ## Component tests

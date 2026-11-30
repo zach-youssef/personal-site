@@ -3,7 +3,6 @@ import { resolve } from "node:path";
 import { readFileSync, existsSync } from "node:fs";
 import { defineConfig, loadEnv, Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 
 // https://vitejs.dev/config/
@@ -12,7 +11,6 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
-      tsconfigPaths(),
       envPlugin(),
       devServerPlugin(),
       sourcemapPlugin(),
@@ -25,6 +23,10 @@ export default defineConfig(({ mode }) => {
       
       
     ],
+    resolve: {
+      // tsconfig.json's `paths` apply to Vite's and Vitest's resolution as well as the type check
+      tsconfigPaths: true,
+    },
     // Workers build as ES modules (the seam carver's is a module worker, which imports its engines
     // at run time)
     worker: { format: "es" },
