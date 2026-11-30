@@ -148,6 +148,22 @@ for (const [index, id] of ['broadAR', 'metaAvatars'].entries()) {
     });
 }
 
+// The backend answers every other path with the app, whose router picks the page: deep links open
+// their page, the paths below a project open the project, and unknown paths fall back
+for (const [path, heading] of [
+    ['/projects/raytracer', 'Browser Raytracer'],
+    ['/projects/raytracer/', 'Browser Raytracer'],
+    ['/projects/raytracer/more', 'Browser Raytracer'],
+    ['/projects/nothingHere', 'Side Projects'],
+    ['/nothing/here', 'About Me'],
+]) {
+    test(`${path} opens the page headed ${heading}`, async ({ page }) => {
+        await page.goto(path);
+
+        await expect(page.getByRole('heading', { level: 2, name: heading, exact: true })).toBeVisible();
+    });
+}
+
 // Requests to another origin, like the hard-coded http://zyoussef.com URLs this replaced,
 // would be blocked as mixed content once the site is served over https
 test('pages only request their own origin', async ({ page, baseURL }) => {

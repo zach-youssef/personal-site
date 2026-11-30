@@ -60,6 +60,22 @@ describe('ProjectsPage', () => {
         });
     }
 
+    it('keeps routing the paths below a project to it', async () => {
+        const server = mockGraphQL({ raytracerImages: () => [] });
+        renderAt('/projects/raytracer/more');
+
+        expect(screen.getByRole('heading', { name: 'Browser Raytracer' })).toBeInTheDocument();
+        await waitFor(() => expect(server.requests()).toHaveLength(1));
+    });
+
+    it('shows the list of projects at a path no project has', async () => {
+        const server = mockGraphQL({ projectInfos: () => [] });
+        renderAt('/projects/nothingHere');
+
+        expect(screen.getByRole('heading', { name: 'Side Projects' })).toBeInTheDocument();
+        await waitFor(() => expect(server.requests()).toHaveLength(3));
+    });
+
     it('leaves the link out of the list of projects', async () => {
         const server = mockGraphQL({ projectInfos: () => [] });
         renderAt('/projects');

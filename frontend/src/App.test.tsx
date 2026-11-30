@@ -25,6 +25,14 @@ describe('App routing', () => {
         expect(screen.getByText('Vulkan Retro PPU')).toBeInTheDocument();
     });
 
+    it('renders the home page at a path outside the projects', async () => {
+        mockGraphQL({ projectInfos: () => [projects.vkPPU] });
+        renderAt('/nothing/here');
+
+        expect(screen.getByRole('heading', { name: 'About Me' })).toBeInTheDocument();
+        expect(await screen.findByRole('heading', { name: 'Featured Projects' })).toBeInTheDocument();
+    });
+
     it('renders a section per project category on the projects page', async () => {
         const server = mockGraphQL({
             projectInfos: ({ category }) => category === 'PERSONAL' ? [projects.vkPPU, projects.zgal] : [],
