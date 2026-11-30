@@ -144,6 +144,13 @@ describe('ProjectWriteupPage with a video, figures and links', () => {
         const server = mockGraphQL(writeupResolvers(), files);
         const view = render(<ProjectWriteupPage id="foundationDbFs"/>);
         await screen.findByRole('heading', { level: 2 });
+        // Each figure fetches its SVG once it's in the page; a test that ended first would leave
+        // that to finish (and set state, or log) during the next test
+        await waitFor(() => {
+            const figures = view.container.querySelectorAll('figure');
+            expect(figures).toHaveLength(2);
+            figures.forEach(figure => expect(figure.querySelector('svg, p.text-muted')).not.toBeNull());
+        });
         return { server, ...view };
     }
 
