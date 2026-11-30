@@ -301,7 +301,10 @@ describe('ZgalCanvas', () => {
 				title="Particles" load={load} onMessage={onMessage} style={{ maxHeight: '80vh' }} />);
 			await waitFor(() => expect(mounts).toHaveLength(1));
 			expect(mounts[0].options.onProgress).toBeUndefined();
-			expect(box()).toHaveStyle({ maxHeight: '80vh', width: '100%' });
+			// The page's style reaches the box as written: jsdom computes viewport units in pixels,
+			// so toHaveStyle, which compares computed values, can't see the 80vh
+			expect(box().style.maxHeight).toBe('80vh');
+			expect(box()).toHaveStyle({ width: '100%' });
 
 			unmount();
 			mounts[0].options.onMessage!('particles: lost the device while stopping');

@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SokobanPage from './SokobanPage';
 import { mockGraphQL, sokobanResolvers } from '../../testUtils/mockGraphQL';
@@ -69,15 +69,25 @@ describe('SokobanPage', () => {
         expect(screen.getByText('Next Move')).toBeDisabled();
     });
 
+    // The page listens for keys on the document, and re-registers its listener in an effect once a
+    // render's state is in; the DOM shows the new state before then, and a key pressed in between
+    // is handled with the old one
+    const settled = () => act(async () => {});
+
     it('moves the player with arrow keys in manual mode', async () => {
         const { container } = await renderLoaded();
 
         await userEvent.click(screen.getByText('Agent Select'));
         await userEvent.click(screen.getByText('Manual'));
         await waitFor(() => expect(screen.getByText('Next Move')).toBeDisabled());
+        // Switching agents reloads the level (clearing the grid until it's in); a move made before
+        // the reload lands would be undone by it, which resets the moves made so far
+        await waitFor(() => expect(playerColumn(container)).toBe(1));
+        await settled();
 
         fireEvent.keyDown(document, { key: 'ArrowRight' });
         await waitFor(() => expect(playerColumn(container)).toBe(2));
+        await settled();
         expect(lastActions()).toEqual({ level: 'LEVEL_0', actions: ['RIGHT'] });
 
         fireEvent.keyDown(document, { key: 'ArrowLeft' });
