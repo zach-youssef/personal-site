@@ -4,7 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import App from './App';
 import { mockGraphQL, projects, sokobanResolvers } from './testUtils/mockGraphQL';
 
-// App and ProjectsPage each use a BrowserRouter, so routing is driven by the window location
+// App uses a BrowserRouter, so routing is driven by the window location
 function renderAt(path: string) {
     window.history.pushState({}, '', path);
     return render(<App />);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { BrowserRouter, Route } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import ProjectsPage from './ProjectsPage';
 import { mockGraphQL, projects, writeups } from '../../testUtils/mockGraphQL';
 
@@ -9,9 +9,9 @@ function renderAt(path: string) {
     window.history.pushState({}, '', path);
     return render(
         <BrowserRouter>
-            <Route path="/projects">
-                <ProjectsPage />
-            </Route>
+            <Routes>
+                <Route path="/projects/*" element={<ProjectsPage />} />
+            </Routes>
         </BrowserRouter>
     );
 }

@@ -1,7 +1,6 @@
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route } from 'react-router-dom';
 import { vi } from 'vitest';
 import ProjectDisplayContainer from './ProjectDisplayContainer';
 import { mockGraphQL, projects, setWindowWidth } from '../../testUtils/mockGraphQL';
@@ -9,13 +8,7 @@ import { mockGraphQL, projects, setWindowWidth } from '../../testUtils/mockGraph
 const universityProjects = [projects.sokoban, projects.seamCarver, projects.vkPPU];
 
 function renderContainer() {
-    return render(
-        <MemoryRouter initialEntries={['/projects']}>
-            <Route path="/projects">
-                <ProjectDisplayContainer category="UNIVERSITY" />
-            </Route>
-        </MemoryRouter>
-    );
+    return render(<ProjectDisplayContainer category="UNIVERSITY" />);
 }
 
 describe('ProjectDisplayContainer', () => {

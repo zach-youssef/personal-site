@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Alert, Button, ButtonGroup, ButtonToolbar, Col, Container, Row } from 'react-bootstrap';
 import ButtonLink from '../ButtonLink';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ZgalFrame, { hasWebGPU } from './ZgalFrame';
 import ProgramSource from './ProgramSource';
 import SourceLink, { ManifestState, useSourceManifest } from './SourceLink';
@@ -76,7 +76,7 @@ export function SampleView({ sample, webGPU, manifest, run = 0 }:
 function ZgalPage() {
 	const webGPU = hasWebGPU();
 	const location = useLocation();
-	const history = useHistory();
+	const navigate = useNavigate();
 	const sample = selectedSample(location.search);
 	// Loaded once for every sample, not again on switching
 	const manifest = useSourceManifest();
@@ -91,7 +91,7 @@ function ZgalPage() {
 		// Replaced rather than pushed: switching samples isn't a page to go back to
 		const search = new URLSearchParams(location.search);
 		search.set(SAMPLE_PARAM, choice.id);
-		history.replace({ ...location, search: `?${search}` });
+		navigate({ ...location, search: `?${search}` }, { replace: true });
 	};
 
 	return (

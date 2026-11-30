@@ -1,12 +1,9 @@
 import React from 'react';
 import ProjectInfo from './ProjectInfo';
 import { Card, Col, Row, Image } from 'react-bootstrap';
-import { useRouteMatch } from 'react-router-dom';
 
 export function ProjectDisplayCard({projectInfo}: Props) {
     const {name, description, imagePath, id} = projectInfo;
-    
-    let url = useRouteMatch().url;
 
     return (
         <Card>
@@ -19,7 +16,8 @@ export function ProjectDisplayCard({projectInfo}: Props) {
             </Card.Body>
             <Card.Body>
                 <Card.Text>{description}</Card.Text>
-                <Card.Link href={`${url}/${id}`}>View</Card.Link>
+                {/* Cards are listed on the projects page, whose projects are below it */}
+                <Card.Link href={`/projects/${id}`}>View</Card.Link>
             </Card.Body>
         </Card>
     );

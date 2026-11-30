@@ -1,19 +1,12 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route } from 'react-router-dom';
 import { ProjectDisplayCard, ProjectDisplayFeatured } from './ProjectDisplay';
 import { projects } from '../../testUtils/mockGraphQL';
 
 describe('ProjectDisplayCard', () => {
-    it('shows the project and links relative to the current route', () => {
-        render(
-            <MemoryRouter initialEntries={['/projects']}>
-                <Route path="/projects">
-                    <ProjectDisplayCard projectInfo={projects.sokoban} />
-                </Route>
-            </MemoryRouter>
-        );
+    it('shows the project and links to the project page', () => {
+        render(<ProjectDisplayCard projectInfo={projects.sokoban} />);
 
         expect(screen.getByText('Sokoban AI')).toBeInTheDocument();
         expect(screen.getByText(projects.sokoban.description)).toBeInTheDocument();

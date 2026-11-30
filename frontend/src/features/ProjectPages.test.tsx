@@ -1,7 +1,7 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter, Route, RouteComponentProps } from 'react-router-dom';
+import { MemoryRouter, useLocation, useNavigationType, type Location, type NavigationType } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -284,14 +284,16 @@ describe('ZgalPage', () => {
 
     // Renders the page at /projects/zgal with the given query, and keeps the router's location
     function renderPage(search = '') {
-        const current: { location?: RouteComponentProps['location'] } = {};
+        const current: { location?: Location; navigationType?: NavigationType } = {};
+        function KeepLocation() {
+            current.location = useLocation();
+            current.navigationType = useNavigationType();
+            return null;
+        }
         const result = render(
             <MemoryRouter initialEntries={[`/projects/zgal${search}`]}>
                 <ZgalPage />
-                <Route render={({ location }) => {
-                    current.location = location;
-                    return null;
-                }} />
+                <KeepLocation />
             </MemoryRouter>,
         );
         return { ...result, current };
@@ -392,6 +394,8 @@ describe('ZgalPage', () => {
 
         await userEvent.click(selector().getByRole('button', { name: 'Scene' }));
         expect(current.location!.search).toBe('?from=home&sample=scene');
+        // Switching replaces the history entry, so Back leaves the page instead of walking the samples
+        expect(current.navigationType).toBe('REPLACE');
         expect(selected()).toEqual(['Scene']);
         expect(screen.getByTitle('Scene')).toHaveAttribute('src', '/assets/zgal/scene/scene.zgal.html');
         expect(selector().getByRole('button', { name: 'Scene' })).toHaveClass('btn-primary');

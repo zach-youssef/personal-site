@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-    BrowserRouter as Router,
-    Switch,
-    Route,
-    useRouteMatch
-} from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { SiteText, SiteTextContents } from '../../content/text/SiteText';
 import ProjectDisplayContainer from './ProjectDisplayContainer';
 import ProjectsLinkButton from './ProjectsLinkButton';
@@ -32,8 +27,6 @@ function ProjectPage({children}: {children: React.ReactNode}) {
 }
 
 function ProjectsPage() {
-    let match = useRouteMatch();
-
     let categoryLabels = [
         ["PROFESSIONAL", SiteTextContents[SiteText.WorkHeader]],
         ["PERSONAL", SiteTextContents[SiteText.Personal]],
@@ -41,55 +34,39 @@ function ProjectsPage() {
     ];
 
     return(
-        <Router>
-            <Switch>
-                <Route path={`${match.path}/sokoban`}>
-                    <ProjectPage><SokobanPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/raytracer`}>
-                    <ProjectPage><RaytracerPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/seamCarver`}>
-                    <ProjectPage><SeamCarverPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/webglDemo`}>
-                    <ProjectPage><WebGLDemoPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/vkPPU`}>
-                    <ProjectPage><PpuPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/zgal`}>
-                    <ProjectPage><ZgalPage /></ProjectPage>
-                </Route>
-                <Route path={`${match.path}/splats`}>
-                    <ProjectPage><SplatPage /></ProjectPage>
-                </Route>
-                {WRITEUP_IDS.map(id => (
-                    <Route key={id} path={`${match.path}/${id}`}>
-                        <ProjectPage><ProjectWriteupPage id={id} /></ProjectPage>
-                    </Route>
-                ))}
-                <Route path={match.path}>
-                    {/* The categories reach the edges of the page's container, without a gutter of their own */}
-                    <Container className="px-0">
-                        {
-                            categoryLabels.map(entry => (
-                                <div key={entry[0]} style={{padding: "0em 0em 2em"}}>
-                                    <div className="d-flex flex-wrap">
-                                        <div className="mb-3">
-                                            <h2>{entry[1]}</h2>
-                                        </div>
-                                    </div>
-                                    <div className="d-flex flex-wrap">
-                                        <ProjectDisplayContainer category={entry[0]}/>
+        // Paths are relative to where the page is mounted (/projects/*). Each project also takes the
+        // paths below it, and any other path shows the list of projects.
+        <Routes>
+            <Route path="sokoban/*" element={<ProjectPage><SokobanPage /></ProjectPage>} />
+            <Route path="raytracer/*" element={<ProjectPage><RaytracerPage /></ProjectPage>} />
+            <Route path="seamCarver/*" element={<ProjectPage><SeamCarverPage /></ProjectPage>} />
+            <Route path="webglDemo/*" element={<ProjectPage><WebGLDemoPage /></ProjectPage>} />
+            <Route path="vkPPU/*" element={<ProjectPage><PpuPage /></ProjectPage>} />
+            <Route path="zgal/*" element={<ProjectPage><ZgalPage /></ProjectPage>} />
+            <Route path="splats/*" element={<ProjectPage><SplatPage /></ProjectPage>} />
+            {WRITEUP_IDS.map(id => (
+                <Route key={id} path={`${id}/*`} element={<ProjectPage><ProjectWriteupPage id={id} /></ProjectPage>} />
+            ))}
+            <Route path="*" element={
+                // The categories reach the edges of the page's container, without a gutter of their own
+                <Container className="px-0">
+                    {
+                        categoryLabels.map(entry => (
+                            <div key={entry[0]} style={{padding: "0em 0em 2em"}}>
+                                <div className="d-flex flex-wrap">
+                                    <div className="mb-3">
+                                        <h2>{entry[1]}</h2>
                                     </div>
                                 </div>
-                            ))
-                        }
-                    </Container>
-                </Route>
-            </Switch>
-        </Router>
+                                <div className="d-flex flex-wrap">
+                                    <ProjectDisplayContainer category={entry[0]}/>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </Container>
+            } />
+        </Routes>
     );
 }
 

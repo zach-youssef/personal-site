@@ -1,5 +1,5 @@
 import React from 'react';
-import {BrowserRouter as Router, Switch, Route} from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Navigation from './features/Navigation';
 import './App.css';
 import { Container } from 'react-bootstrap';
@@ -13,14 +13,11 @@ function App() {
     <Router>
           <Navigation />
           <Container >
-            <Switch>
-              <Route path="/projects">
-                <ProjectsPage />
-              </Route>
-              <Route path="/">
-                <Home />
-              </Route>
-            </Switch>
+            <Routes>
+              <Route path="/projects/*" element={<ProjectsPage />} />
+              {/* Any other path shows the home page */}
+              <Route path="*" element={<Home />} />
+            </Routes>
           </Container>
     </Router>
     </ThemeProvider>
