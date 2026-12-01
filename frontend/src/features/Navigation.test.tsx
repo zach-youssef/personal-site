@@ -15,8 +15,8 @@ describe('Navigation', () => {
     it('links to external profiles by name', () => {
         render(<Navigation />);
 
-        expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/zach-youssef');
+        expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/zoey-youssef');
         expect(screen.getByRole('link', { name: 'LinkedIn' }))
-            .toHaveAttribute('href', 'https://www.linkedin.com/in/zach-youssef-3a9ab012b');
+            .toHaveAttribute('href', 'https://www.linkedin.com/in/zoey-youssef-3a9ab012b');
     });
 });

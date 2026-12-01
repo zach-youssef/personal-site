@@ -1,12 +1,12 @@
 [submodule "graphql-server/src/java/SeamCarving"]
 	path = seamcarver-web/SeamCarving
-	url = git@github.com:zach-youssef/SeamCarving.git
+	url = git@github.com:zoey-youssef/SeamCarving.git
 [submodule "external/vk_ppu"]
 	path = external/vk_ppu
-	url = git@github.com:zach-youssef/vk_ppu.git
+	url = git@github.com:zoey-youssef/vk_ppu.git
 [submodule "external/zgal"]
 	path = external/zgal
-	url = git@github.com:zach-youssef/zgal.git
+	url = git@github.com:zoey-youssef/zgal.git
 [submodule "external/vk_splats"]
 	path = external/vk_splats
-	url = git@github.com:zach-youssef/vk_splats.git
+	url = git@github.com:zoey-youssef/vk_splats.git

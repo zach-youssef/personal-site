@@ -91,7 +91,7 @@ test('the FoundationDB-FS card opens its write-up, with its diagrams and links',
     await expect.poll(bodyColor).not.toBe('rgb(54, 42, 48)');
     expect(await label.evaluate(text => getComputedStyle(text).fill)).toBe(await bodyColor());
     expect(await label.getAttribute('fill')).toBe('#362a30');
-    await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/zach-youssef/foundationdb-fs');
+    await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/zoey-youssef/foundationdb-fs');
     await expect(page.locator('.writeup-links a')).toHaveCount(2);
     await expect(page.locator('.article-card')).toHaveCount(0);
 });

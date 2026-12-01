@@ -10,7 +10,7 @@
 #             diagrams" in the README), with alt text and a caption.
 #   links:    buttons under the body: a title and an https:// url
 #
-# Adapted from the project's README (github.com/zach-youssef/foundationdb-fs).
+# Adapted from the project's README (github.com/zoey-youssef/foundationdb-fs).
 # Quote values YAML would otherwise read as something else: dates, numbers, and words like
 # yes, no, on and off ("2024-09", "yes"). Placeholders start with TODO(copy).
 
@@ -118,6 +118,6 @@ sections:
         caption: "The counter of user ids."
 links:
   - title: View on GitHub
-    url: https://github.com/zach-youssef/foundationdb-fs
+    url: https://github.com/zoey-youssef/foundationdb-fs
   - title: Read the project proposal
-    url: https://github.com/zach-youssef/foundationdb-fs/blob/master/proposal.md
+    url: https://github.com/zoey-youssef/foundationdb-fs/blob/master/proposal.md

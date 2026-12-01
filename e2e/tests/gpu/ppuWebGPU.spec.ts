@@ -9,7 +9,7 @@ test('runs both games in the page', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/projects/vkPPU');
 
-    await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/zach-youssef/vk_ppu');
+    await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/zoey-youssef/vk_ppu');
     for (const [, title] of GAMES) {
         const frame = gameFrame(page, title);
         await frame.scrollIntoViewIfNeeded();

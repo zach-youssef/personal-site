@@ -20,9 +20,9 @@ const SCENE: SceneInfo = {
 		'--camera', '34', '--size', '1280x720', '--stream-words', '262144'],
 	release: {
 		tag: 'scene-cs5330-7k-ms20-v1',
-		url: 'https://github.com/zach-youssef/vk_splats/releases/tag/scene-cs5330-7k-ms20-v1',
+		url: 'https://github.com/zoey-youssef/vk_splats/releases/tag/scene-cs5330-7k-ms20-v1',
 	},
-	source: { repository: 'https://github.com/zach-youssef/vk_splats', commit: 'c'.repeat(40), dirty: false },
+	source: { repository: 'https://github.com/zoey-youssef/vk_splats', commit: 'c'.repeat(40), dirty: false },
 };
 
 const SCREENSHOT = "The viewer's start view (screenshot)";

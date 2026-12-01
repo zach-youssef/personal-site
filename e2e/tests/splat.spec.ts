@@ -25,7 +25,7 @@ test('the projects page links to the viewer\'s page', async ({ page }) => {
 
     await expect(page).toHaveURL(PAGE);
     await expect(page.getByRole('heading', { name: 'Gaussian Splatting', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/zach-youssef/vk_splats');
+    await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/zoey-youssef/vk_splats');
     await expect(page.getByRole('link', { name: 'About ZGAL', exact: true })).toHaveAttribute('href', '/projects/zgal');
 });
 
@@ -63,7 +63,7 @@ test('shows the controls, and the screenshot in browsers without WebGPU', { tag:
         'move faster (up) or slower (down)', 'stop the viewer',
     ]);
     // The viewer's source and the scene's release
-    await expect(page.getByRole('link', { name: /^Scene: release / })).toHaveAttribute('href', /^https:\/\/github\.com\/zach-youssef\/vk_splats\/releases\/tag\//);
+    await expect(page.getByRole('link', { name: /^Scene: release / })).toHaveAttribute('href', /^https:\/\/github\.com\/zoey-youssef\/vk_splats\/releases\/tag\//);
     expect(downloads).toEqual([]);
     expect(errors).toEqual([]);
 });

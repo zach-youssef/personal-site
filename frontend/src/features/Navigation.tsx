@@ -20,10 +20,10 @@ function Navigation() {
                     <Nav.Link href="/projects">Projects</Nav.Link>
                 </Nav>
             <div className="navbar-logos">
-                <Nav.Link href="https://github.com/zach-youssef">
+                <Nav.Link href="https://github.com/zoey-youssef">
                     <span className="brand-logo brand-logo-github" role="img" aria-label="GitHub"/>
                 </Nav.Link>
-                <Nav.Link href="https://www.linkedin.com/in/zach-youssef-3a9ab012b">
+                <Nav.Link href="https://www.linkedin.com/in/zoey-youssef-3a9ab012b">
                     <span className="brand-logo brand-logo-linkedin" role="img" aria-label="LinkedIn"/>
                 </Nav.Link>
             </div>

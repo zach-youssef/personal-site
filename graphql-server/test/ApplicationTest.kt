@@ -334,7 +334,7 @@ class ApplicationTest {
         assertEquals("Q0pc37MOsxI", writeup.path("video").path("youtubeId").asText())
         assertEquals(6, writeup.path("sections").sumOf { it.path("figures").size() })
         assertEquals(
-            listOf("https://github.com/zach-youssef/foundationdb-fs", "https://github.com/zach-youssef/foundationdb-fs/blob/master/proposal.md"),
+            listOf("https://github.com/zoey-youssef/foundationdb-fs", "https://github.com/zoey-youssef/foundationdb-fs/blob/master/proposal.md"),
             writeup.path("links").map { it.path("url").asText() },
         )
         assertEquals(0, writeup.path("articles").size())

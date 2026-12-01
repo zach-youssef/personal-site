@@ -6,7 +6,7 @@ import { hasWebGPU } from '../zgal/ZgalFrame';
 import type { ZgalLoader } from '../zgal/zgalMount';
 import { megabytes, parseSize, SceneInfo, useScene } from './scene';
 
-export const GITHUB_URL = 'https://github.com/zach-youssef/vk_splats';
+export const GITHUB_URL = 'https://github.com/zoey-youssef/vk_splats';
 export const ZGAL_PAGE = '/projects/zgal';
 const TITLE = 'Gaussian splatting viewer';
 // The screenshot's description, wherever it stands in for the viewer

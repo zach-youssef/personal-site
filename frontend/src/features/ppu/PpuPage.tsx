@@ -3,7 +3,7 @@ import { Alert, Col, Container, Row } from 'react-bootstrap';
 import ButtonLink from '../ButtonLink';
 import ZgalFrame, { hasWebGPU } from '../zgal/ZgalFrame';
 
-export const GITHUB_URL = 'https://github.com/zach-youssef/vk_ppu';
+export const GITHUB_URL = 'https://github.com/zoey-youssef/vk_ppu';
 
 // The games ./build-ppu builds into the backend's assets
 const GAMES = [
